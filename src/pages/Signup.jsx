@@ -9,7 +9,7 @@ function Signup() {
 
   const handleSignup = async () => {
     try {
-      const res = await axios.post("http://localhost:8080/api/register", {
+      const res = await axios.post("https://logistics-backend-production-2cca.up.railway.app/api/register", {, {
         name,
         email,
         password,

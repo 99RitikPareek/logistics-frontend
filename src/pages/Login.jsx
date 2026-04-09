@@ -8,7 +8,7 @@ function Login() {
 
   const handleLogin = async () => {
     try {
-      const res = await axios.post("http://localhost:8080/api/login", {
+      const res = await axios.post("https://logistics-backend-production-2cca.up.railway.app/api/login", {
         email,
         password,
       });
