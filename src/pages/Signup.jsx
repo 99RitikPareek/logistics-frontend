@@ -9,11 +9,14 @@ function Signup() {
 
   const handleSignup = async () => {
     try {
-      const res = await axios.post("https://logistics-backend-production-2cca.up.railway.app/api/register", {, {
-        name,
-        email,
-        password,
-      });
+      const res = await axios.post(
+        "https://logistics-backend-production-2cca.up.railway.app/api/register",
+        {
+          name,
+          email,
+          password,
+        }
+      );
 
       alert("Signup successful ✅");
       console.log(res.data);
