@@ -9,66 +9,89 @@ function Signup() {
 
   const handleSignup = async () => {
     try {
-      const res = await axios.post(
+      await axios.post(
         "https://logistics-backend-production-2cca.up.railway.app/api/register",
-        {
-          name,
-          email,
-          password,
-        }
+        { name, email, password }
       );
-
       alert("Signup successful ✅");
-      console.log(res.data);
-
-      // optional: form clear
-      setName("");
-      setEmail("");
-      setPassword("");
-
     } catch (err) {
-      console.error(err);
       alert("Signup failed ❌");
     }
   };
 
   return (
-    <div style={{ textAlign: "center", marginTop: "100px" }}>
-      <h2>Signup</h2>
+    <div style={styles.container}>
+      <div style={styles.card}>
+        <h2>Signup</h2>
 
-      <input
-        type="text"
-        placeholder="Enter Name"
-        value={name}
-        onChange={(e) => setName(e.target.value)}
-      />
-      <br /><br />
+        <input
+          style={styles.input}
+          type="text"
+          placeholder="Enter Name"
+          value={name}
+          onChange={(e) => setName(e.target.value)}
+        />
 
-      <input
-        type="email"
-        placeholder="Enter Email"
-        value={email}
-        onChange={(e) => setEmail(e.target.value)}
-      />
-      <br /><br />
+        <input
+          style={styles.input}
+          type="email"
+          placeholder="Enter Email"
+          value={email}
+          onChange={(e) => setEmail(e.target.value)}
+        />
 
-      <input
-        type="password"
-        placeholder="Enter Password"
-        value={password}
-        onChange={(e) => setPassword(e.target.value)}
-      />
-      <br /><br />
+        <input
+          style={styles.input}
+          type="password"
+          placeholder="Enter Password"
+          value={password}
+          onChange={(e) => setPassword(e.target.value)}
+        />
 
-      {/* 🔥 IMPORTANT */}
-      <button onClick={handleSignup}>Signup</button>
+        <button style={styles.button} onClick={handleSignup}>
+          Signup
+        </button>
 
-      <p>
-        Already have an account?{" "}
-        <Link to="/login">Login here</Link>
-      </p>
+        <p>
+          Already have an account? <Link to="/login">Login</Link>
+        </p>
+      </div>
     </div>
   );
 }
+
+const styles = {
+  container: {
+    display: "flex",
+    justifyContent: "center",
+    alignItems: "center",
+    height: "100vh",
+    background: "#f0f2f5",
+  },
+  card: {
+    background: "#fff",
+    padding: "30px",
+    borderRadius: "10px",
+    boxShadow: "0 0 10px rgba(0,0,0,0.1)",
+    width: "300px",
+    textAlign: "center",
+  },
+  input: {
+    width: "100%",
+    padding: "10px",
+    margin: "10px 0",
+    borderRadius: "5px",
+    border: "1px solid #ccc",
+  },
+  button: {
+    width: "100%",
+    padding: "10px",
+    background: "#007bff",
+    color: "#fff",
+    border: "none",
+    borderRadius: "5px",
+    cursor: "pointer",
+  },
+};
 
 export default Signup;

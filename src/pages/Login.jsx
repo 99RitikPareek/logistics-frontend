@@ -8,53 +8,82 @@ function Login() {
 
   const handleLogin = async () => {
     try {
-      const res = await axios.post("https://logistics-backend-production-2cca.up.railway.app/api/login", {
-        email,
-        password,
-      });
+      const res = await axios.post(
+        "https://logistics-backend-production-2cca.up.railway.app/api/login",
+        { email, password }
+      );
 
-      alert(res.data); // Login successful
-      console.log(res.data);
-
-      // optional: clear form
-      setEmail("");
-      setPassword("");
-
+      alert(res.data);
     } catch (err) {
-      console.error(err);
       alert("Login failed ❌");
     }
   };
 
   return (
-    <div style={{ textAlign: "center", marginTop: "100px" }}>
-      <h2>Login</h2>
+    <div style={styles.container}>
+      <div style={styles.card}>
+        <h2>Login</h2>
 
-      <input
-        type="email"
-        placeholder="Enter Email"
-        value={email}
-        onChange={(e) => setEmail(e.target.value)}
-      />
-      <br /><br />
+        <input
+          style={styles.input}
+          type="email"
+          placeholder="Enter Email"
+          value={email}
+          onChange={(e) => setEmail(e.target.value)}
+        />
 
-      <input
-        type="password"
-        placeholder="Enter Password"
-        value={password}
-        onChange={(e) => setPassword(e.target.value)}
-      />
-      <br /><br />
+        <input
+          style={styles.input}
+          type="password"
+          placeholder="Enter Password"
+          value={password}
+          onChange={(e) => setPassword(e.target.value)}
+        />
 
-      {/* 🔥 IMPORTANT */}
-      <button onClick={handleLogin}>Login</button>
+        <button style={styles.button} onClick={handleLogin}>
+          Login
+        </button>
 
-      <p>
-        Don't have an account?{" "}
-        <Link to="/signup">Register here</Link>
-      </p>
+        <p>
+          Don't have an account? <Link to="/signup">Signup</Link>
+        </p>
+      </div>
     </div>
   );
 }
+
+const styles = {
+  container: {
+    display: "flex",
+    justifyContent: "center",
+    alignItems: "center",
+    height: "100vh",
+    background: "#f0f2f5",
+  },
+  card: {
+    background: "#fff",
+    padding: "30px",
+    borderRadius: "10px",
+    boxShadow: "0 0 10px rgba(0,0,0,0.1)",
+    width: "300px",
+    textAlign: "center",
+  },
+  input: {
+    width: "100%",
+    padding: "10px",
+    margin: "10px 0",
+    borderRadius: "5px",
+    border: "1px solid #ccc",
+  },
+  button: {
+    width: "100%",
+    padding: "10px",
+    background: "#28a745",
+    color: "#fff",
+    border: "none",
+    borderRadius: "5px",
+    cursor: "pointer",
+  },
+};
 
 export default Login;
